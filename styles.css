@@ -1,0 +1,253 @@
+:root{
+    --bg-dark: #0b0710;
+    --deep:#0b0b10;
+    --mid:#2e1a6f;
+    --accent:#6b3df0;
+    --muted:#9b9b9b;
+    --card-bg:#ffffff;
+    --card-contrast:#fbfbfd;
+    --header-height:72vh;
+    --max-width:1100px;
+}
+
+/* base (existing) */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+    margin:0;
+    font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+    /* Use the provided photo as the main site background with a subtle overlay to
+       keep text legible. The photo file should be in the project root (same folder
+       as index.html) or update the URL to the correct path. */
+    background-image:
+        linear-gradient(180deg, rgba(247,247,250,0.06) 0%, rgba(255,255,255,0.02) 100%),
+        url("panoramic-view-sunset-night.jpg");
+    background-size: cover, cover;
+    background-position: center top, center top;
+    background-repeat: no-repeat, no-repeat;
+    background-attachment: fixed, fixed;
+    color:#111;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+
+/* HERO (existing) */
+header{
+    min-height:var(--header-height);
+    display:flex;
+    align-items:flex-start;
+    padding:48px 6vw;
+    position:relative;
+    background: radial-gradient(60% 50% at 50% 18%, #ffffff 8%, rgba(107,61,240,0.18) 32%, rgba(46,26,111,0.66) 60%, #07060a 100%);
+    color:#fff;
+    overflow:hidden;
+}
+header::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        radial-gradient(800px 420px at 20% 20%, rgba(107,61,240,0.14), transparent 25%),
+        radial-gradient(900px 420px at 80% 10%, rgba(0,0,0,0.36), transparent 30%);
+    mix-blend-mode:overlay;
+    pointer-events:none;
+    z-index:1;
+}
+
+/* Let the page background photo show through the header area; keep radial overlays on top */
+header{ background: transparent; }
+header > *{ position: relative; z-index: 2; }
+.hero-top{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    z-index:3;
+    padding-top:8px;
+    pointer-events:auto;
+}
+.photo-box{
+    /* keep the box minimal so the image is shown at its natural size */
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+    background:transparent;
+    border:0;
+    box-shadow:none;
+}
+.hero-photo{
+    /* medium size with comfortable spacing */
+    width: auto;
+    height: auto;
+    max-width: 500px;
+    max-height: 500px;
+    border-radius:0;
+    object-fit: contain;
+    display:block;
+    margin-bottom: 10px; /* increased space below to prevent overlap */
+}
+.hero-content{ max-width:620px; z-index:2; }
+header h1{ margin:0 0 10px 0; font-weight:700; font-size: clamp(36px, 8vw, 86px); line-height:0.92; letter-spacing:-1px; color:#fff; }
+header .meta{ margin:6px 0; color: rgba(255,255,255,0.88); font-weight:500; }
+.header-thumbs{ margin-top:36px; display:flex; gap:12px; align-items:center; }
+.thumb{ width:86px; height:56px; border-radius:8px; background:linear-gradient(180deg,#0f0f12,#32243d); box-shadow:0 10px 30px rgba(10,10,10,0.45); border:1px solid rgba(255,255,255,0.05); }
+
+/* MAIN content (existing) */
+main{padding: 40px 6vw 80px;}
+.card {
+    max-width:var(--max-width);
+    margin: -64px auto 40px;
+    padding: 36px;
+    background: var(--card-contrast);
+    border-radius: 12px;
+    box-shadow: 0 18px 40px rgba(18,18,18,0.06);
+    position:relative;
+    z-index:1;
+}
+
+/* Bio, Journey and Skills sections with image background */
+#bio, #journey, #skills {
+    max-width:var(--max-width);
+    margin: -64px auto 40px;
+    padding: 36px;
+    background-image: url("panoramic-view-sunset-night.jpg");
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    position: relative;
+    z-index: 1;
+    color: #fff;
+    box-shadow: 0 18px 40px rgba(11,7,16,0.3);
+}
+#journey, #skills {
+    max-width:var(--max-width);
+    margin: -64px auto 40px;
+    padding: 36px;
+    background-image: url("panoramic-view-sunset-night.jpg");
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    position: relative;
+    z-index: 1;
+    color: #fff;
+    box-shadow: 0 18px 40px rgba(11,7,16,0.3);
+}
+
+/* Overlay to keep text readable */
+#bio::before, #journey::before, #skills::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(11,7,16,0.75); /* slightly more transparent to show more of the stars */
+    border-radius: 12px;
+    z-index: -1;
+}
+#bio { margin-top: -40px; }
+h2{ margin:0 0 12px 0; font-size:20px; }
+h3{ margin:18px 0 8px; font-size:15px; }
+#journey p{ font-size:16px; line-height:1.6; }
+
+/* Override colors for sections with dark background */
+#bio h2, #journey h2, #skills h2 { color: #fff; }
+#bio h3, #journey h3, #skills h3 { color: rgba(255,255,255,0.9); }
+#bio p, #journey p { color: rgba(255,255,255,0.85); }
+
+/* Skills section light text */
+#skills .skill-head { color: #fff; }
+#skills .skill-percent { color: rgba(255,255,255,0.7); }
+#skills .tools li {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* summary / details button styling (new) */
+details{ border-radius:10px; overflow:visible; }
+.summary-button{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    width:100%;
+    padding:12px 16px;
+    background: linear-gradient(90deg, rgba(107,61,240,0.18), rgba(67,39,183,0.12));
+    border: 1px solid rgba(107,61,240,0.18);
+    color:#fff;
+    cursor:pointer;
+    font-weight:700;
+    border-radius:10px;
+    list-style:none;
+    -webkit-user-select:none;
+    user-select:none;
+    transition:transform .12s ease, box-shadow .12s ease;
+}
+summary::-webkit-details-marker{ display:none; } /* hide default marker */
+.summary-button:focus,
+.summary-button:hover{
+    transform:translateY(-2px);
+    box-shadow: 0 10px 30px rgba(107,61,240,0.12);
+    outline:none;
+}
+details[open] > .summary-button{
+    background: linear-gradient(90deg, #6b3df0, #4327b7);
+    box-shadow: 0 18px 40px rgba(67,39,183,0.18);
+}
+
+
+.collapsible{
+    margin-top:14px;
+    padding:12px 6px 0 6px;
+    color:#222;
+    transition:opacity .18s ease, transform .18s ease;
+}
+details:not([open]) .collapsible{ opacity:0; height:0; transform:translateY(-6px); pointer-events:none; }
+details[open] .collapsible{ opacity:1; transform:none; pointer-events:auto; }
+
+
+.skill{ margin-bottom:10px; }
+.skill-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-weight:600; color:#333; }
+.skill-name{ display:inline-flex; align-items:center; gap:8px; }
+.icon-java{ display:inline-block; vertical-align:middle; border-radius:4px; background:linear-gradient(90deg,#fff0,#fff0); padding:2px; }
+.skill-percent{ color:var(--muted); font-weight:600; font-size:13px; }
+
+.progress-container{
+    width:100%;
+    background:#efeff2;
+    border-radius:999px;
+    padding:4px;
+    overflow:hidden;
+}
+.progress{
+    height:18px;
+    border-radius:999px;
+    background: linear-gradient(90deg,var(--accent), #4327b7);
+    box-shadow: inset 0 -4px 8px rgba(0,0,0,0.08);
+}
+
+
+.tools{ list-style:none; padding:0; margin:8px 0 0 0; display:flex; gap:12px; flex-wrap:wrap;}
+.tools li{ background:linear-gradient(180deg,#fafafa,#f3f3f3); padding:8px 12px; border-radius:8px; box-shadow:0 8px 20px rgba(18,18,18,0.04); font-weight:600; color:#333; }
+footer{ text-align:center; padding:28px 6vw; color:#666; font-size:14px; }
+
+
+.visually-hidden{
+    position:absolute !important;
+    height:1px; width:1px;
+    overflow:hidden; clip:rect(1px,1px,1px,1px);
+    white-space:nowrap; border:0; padding:0; margin:-1px;
+}
+
+
+@media (max-width:900px){
+    header{ padding:32px 5vw; }
+    header h1{ font-size: clamp(30px,9.8vw,56px); }
+    .card{ margin: 18px auto; padding:24px; border-radius:10px; }
+}
+@media (max-width:520px){
+    header{ padding:28px 4vw; min-height:60vh; }
+    header h1{ font-size: clamp(28px,12vw,40px); }
+    .header-thumbs{ display:none; }
+    main{ padding: 20px 4vw 60px; }
+}
+
